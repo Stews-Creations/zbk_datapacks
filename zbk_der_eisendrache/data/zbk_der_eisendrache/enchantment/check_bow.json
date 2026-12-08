@@ -19,7 +19,7 @@
     "minecraft:post_attack": [
       {
         "requirements": {
-          "condition": "minecraft:damage_source_properties",
+          "type": "minecraft:damage_source_properties",
           "predicate": {
             "is_direct": false
           }
@@ -35,7 +35,7 @@
     "minecraft:hit_block": [
       {
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
             "minecraft:entity_type": "#minecraft:arrows"

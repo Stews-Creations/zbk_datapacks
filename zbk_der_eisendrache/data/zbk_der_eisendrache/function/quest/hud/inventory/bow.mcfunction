@@ -2,6 +2,11 @@
 $scoreboard players set #de_hud_kind temp $(quest)
 scoreboard players set #de_hud_fill temp 0
 execute if score #de_hud_kind temp matches 1 run scoreboard players operation #de_hud_fill temp = #electric de_el_progress
+# Derive Fire progress from authoritative quest state, including existing saves and test shortcuts.
+execute if score #de_hud_kind temp matches 2 if score #total de_fc_done matches 3 run scoreboard players set #de_hud_fill temp 1
+execute if score #de_hud_kind temp matches 2 if score #total de_fs_stage matches 3 run scoreboard players set #de_hud_fill temp 2
+execute if score #de_hud_kind temp matches 2 if score #stage de_ft_state matches 3 run scoreboard players set #de_hud_fill temp 3
+execute if score #de_hud_kind temp matches 2 if score #orb_state de_ft_state matches 5 run scoreboard players set #de_hud_fill temp 4
 execute if score @s de_hud_preview = #de_hud_kind temp run scoreboard players operation #de_hud_fill temp = @s de_hud_stage
 execute unless score #de_hud_fill temp matches 0..4 run scoreboard players set #de_hud_fill temp 0
 data modify storage zombies:quest_inventory args set value {quest:0,stage:0,preview:0,active:0,model:0,name:"",color:"white",status:"Shared upgrade quest progress",progress:"Progress indicators not connected yet"}
@@ -17,6 +22,11 @@ execute if score #de_hud_kind temp matches 1 if score #de_hud_fill temp matches 
 execute if score #de_hud_kind temp matches 1 if score #de_hud_fill temp matches 2 run data modify storage zombies:quest_inventory args.progress set value "2/4 - Five-panel loop complete"
 execute if score #de_hud_kind temp matches 1 if score #de_hud_fill temp matches 3 run data modify storage zombies:quest_inventory args.progress set value "3/4 - Three charged fire hits complete"
 execute if score #de_hud_kind temp matches 1 if score #de_hud_fill temp matches 4 run data modify storage zombies:quest_inventory args.progress set value "4/4 - Reforged arrow reclaimed"
+execute if score #de_hud_kind temp matches 2 if score #de_hud_fill temp matches 0 run data modify storage zombies:quest_inventory args.progress set value "0/4 - Hit all three rings during jump-pad rides"
+execute if score #de_hud_kind temp matches 2 if score #de_hud_fill temp matches 1 run data modify storage zombies:quest_inventory args.progress set value "1/4 - All three airborne ring hits complete"
+execute if score #de_hud_kind temp matches 2 if score #de_hud_fill temp matches 2 run data modify storage zombies:quest_inventory args.progress set value "2/4 - All three soul rings filled"
+execute if score #de_hud_kind temp matches 2 if score #de_hud_fill temp matches 3 run data modify storage zombies:quest_inventory args.progress set value "3/4 - Fireplace interaction complete"
+execute if score #de_hud_kind temp matches 2 if score #de_hud_fill temp matches 4 run data modify storage zombies:quest_inventory args.progress set value "4/4 - Reforged fire arrow reclaimed"
 execute if score @s de_hud_preview = #de_hud_kind temp run data modify storage zombies:quest_inventory args.preview set value 1
 execute if score @s de_hud_preview = #de_hud_kind temp run data modify storage zombies:quest_inventory args.status set value "PREVIEW - cosmetic only"
 execute if score @s de_hud_preview = #de_hud_kind temp run data modify storage zombies:quest_inventory args.progress set value "Sample progress; quest state unchanged"

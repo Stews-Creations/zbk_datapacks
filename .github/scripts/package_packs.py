@@ -5,8 +5,7 @@ Usage: python .github/scripts/package_packs.py --output dist [--tag v1.0.0]
 Writes one ZIP per pack from the files tracked in this repository. Each ZIP
 holds only what Minecraft loads plus the license documents, with pack.mcmeta
 at its root. The pack version comes from --tag: the packaged pack.mcmeta and
-VERSION carry that version in place of the ${version} placeholder that the
-tracked pack.mcmeta files use. Without --tag the ZIPs are development builds
+VERSION carry that version in place of the 0.0.0-dev source version. Without --tag the ZIPs are development builds
 versioned 0.0.0-dev.
 """
 import argparse
@@ -67,11 +66,12 @@ def belongs(relative):
 
 def stamped_metadata(pack, version):
     raw = (ROOT / pack / "pack.mcmeta").read_text(encoding="utf-8")
-    if VERSION_PLACEHOLDER not in raw:
-        raise SystemExit(f"{pack}/pack.mcmeta must carry {VERSION_PLACEHOLDER} instead of a fixed version")
-    stamped = raw.replace(VERSION_PLACEHOLDER, version)
+    source_version = json.loads(raw)["zbk"]["version"]
+    if source_version not in {VERSION_PLACEHOLDER, DEV_VERSION}:
+        raise SystemExit(f"{pack}/pack.mcmeta must use the development version {DEV_VERSION}")
+    stamped = raw.replace(source_version, version)
     if json.loads(stamped)["zbk"]["version"] != version:
-        raise SystemExit(f"{pack}/pack.mcmeta zbk.version must be {VERSION_PLACEHOLDER}")
+        raise SystemExit(f"{pack}/pack.mcmeta version stamping failed")
     return stamped
 
 

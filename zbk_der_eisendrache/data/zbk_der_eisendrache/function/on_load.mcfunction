@@ -9,3 +9,10 @@ function zbk_der_eisendrache:quest/on_load
 function zbk_der_eisendrache:player/voice/on_load
 function zbk_der_eisendrache:game/audio/music/initialize
 scoreboard objectives add character dummy
+
+function zbk_der_eisendrache:combat/weapons/guns/fire_bow/on_load
+function zbk_der_eisendrache:combat/weapons/guns/wolf_bow/on_load
+function zbk_der_eisendrache:combat/weapons/guns/void_bow/on_load
+
+scoreboard objectives add de_bow_give trigger
+scoreboard players set @a de_bow_give 0

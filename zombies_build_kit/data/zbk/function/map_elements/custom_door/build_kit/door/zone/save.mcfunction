@@ -114,7 +114,15 @@ execute store result storage zbk:temp save_zone.storage_end_x int 1 run scoreboa
 execute store result storage zbk:temp save_zone.storage_end_z int 1 run scoreboard players get #cd_storage_end_z global
 
 # === Execute clone ===
+scoreboard players operation #cd_storage_end_y global = #cd_storage_y global
+scoreboard players operation #cd_storage_end_y global += #cd_max_y global
+scoreboard players operation #cd_storage_end_y global -= #cd_min_y global
+scoreboard players operation #cd_stage_end_z global = #cd_storage_end_z global
+scoreboard players remove #cd_stage_end_z global 4096
+execute store result storage zbk:temp save_zone.storage_end_y int 1 run scoreboard players get #cd_storage_end_y global
+execute store result storage zbk:temp save_zone.stage_end_z int 1 run scoreboard players get #cd_stage_end_z global
 function zbk:map_elements/custom_door/build_kit/door/zone/save_execute with storage zbk:temp save_zone
+execute unless score #cd_save_ok global matches 1 run return run function zbk:map_elements/custom_door/build_kit/door/zone/save_failed
 
 # === Store metadata on Corner 1 ===
 data modify entity @e[tag=cd_save_target,limit=1] data.saved_zone set value {}

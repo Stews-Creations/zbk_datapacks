@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Bow Debug Menu",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Choose a bow. Map mask preview lasts two minutes."
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Electric Bow",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/electric"
+      },
+      "width": 150
+    },
+    {
+      "label": {
+        "text": "Fire Bow",
+        "color": "gold"
+      },
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/fire"
+      },
+      "width": 150
+    },
+    {
+      "label": "Map mask: OFF",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/mask_toggle"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  },
+  "columns": 2,
+  "pause": false
+}

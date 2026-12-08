@@ -1,0 +1,1 @@
+tellraw @s [{text:"Door recovery: ",color:"gold"},{score:{name:"#cd_repair_doors",objective:"global"}},{text:" doors checked; "},{score:{name:"#cd_repair_total",objective:"global"}},{text:" barrier cells recovered. Visit unloaded areas to include more doors."}]

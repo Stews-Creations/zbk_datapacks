@@ -85,8 +85,8 @@
         "color": "light_purple"
       },
       "action": {
-        "type": "show_dialog",
-        "dialog": "zbk:player_tools/weapons/wonder_weapons"
+        "type": "run_command",
+        "command": "trigger ui_wonder set 1"
       }
     },
     {
@@ -104,8 +104,13 @@
     "label": {
       "text": "Close",
       "color": "white"
+    },
+    "action": {
+      "type": "run_command",
+      "command": "trigger ui_wonder set -1"
     }
   },
+  "after_action": "none",
   "columns": 2,
   "pause": false
 }

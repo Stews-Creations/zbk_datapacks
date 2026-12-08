@@ -1,5 +1,4 @@
 {
-  "function": "minecraft:set_components",
   "components": {
     "minecraft:custom_model_data": {
       "flags": [
@@ -7,5 +6,6 @@
         false
       ]
     }
-  }
+  },
+  "type": "minecraft:set_components"
 }

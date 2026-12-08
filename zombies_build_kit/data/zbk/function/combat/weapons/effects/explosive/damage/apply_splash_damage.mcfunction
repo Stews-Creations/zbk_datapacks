@@ -18,7 +18,7 @@ scoreboard players operation #blast_remaining stats -= #blast_applied stats
 execute if score global insta_kill matches 1 run scoreboard players set #blast_remaining stats 0
 execute if score #blast_remaining stats matches ..0 run scoreboard players set #blast_remaining stats 0
 execute store result entity @s Health float 0.01 run scoreboard players get #blast_remaining stats
-particle minecraft:block{block_state:{Name:"minecraft:redstone_block"}} ~ ~1 ~ 0.5 0.5 0.5 2 30
+particle minecraft:block{block_state:{id:"minecraft:redstone_block"}} ~ ~1 ~ 0.5 0.5 0.5 2 30
 execute as @a[team=!downed] if score @s id = #shooter_id stats run scoreboard players add @s player_points 10
 execute if score global double_points matches 1 as @a[team=!downed] if score @s id = #shooter_id stats run scoreboard players add @s player_points 10
 

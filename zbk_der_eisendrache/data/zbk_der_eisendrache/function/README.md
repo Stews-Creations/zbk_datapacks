@@ -13,6 +13,7 @@ Owns gameplay and set pieces exclusive to Der Eisendrache. The base pack registe
 | [`fuse_drop/`](fuse_drop/) | Persistent placement and delayed Round 1 spawn for the guaranteed Fuse drop |
 | [`intro_cutscene/`](intro_cutscene/) | Der Eisendrache opening video, intro camera handoff, and delayed normal game start |
 | [`map_pack_a_punch/`](map_pack_a_punch/) | Map-specific Pack-a-Punch locations and unlock flow |
+| [`map_mask/`](map_mask/) | Saved walkable-ground scan and shared preview |
 | [`quest/`](quest/) | Dragon heads, bows, fire ring, disco, and wolf Easter-egg systems |
 | [`rocket/`](rocket/) | Rocket model, launch sequence, and effects |
 | [`rocket_test_launch/`](rocket_test_launch/) | Recurring in-game rocket test launch timing and launch entry point |

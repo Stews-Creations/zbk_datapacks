@@ -40,3 +40,8 @@ scoreboard objectives add hide_gun dummy
 # Initialize per-player defaults and trigger enables
 execute as @a run function zbk:build_kit/initialize
 scoreboard objectives add cb_edit dummy
+
+# Player weapon category navigation.
+scoreboard objectives add ui_wonder trigger
+scoreboard players set @a ui_wonder 0
+scoreboard players enable @a ui_wonder

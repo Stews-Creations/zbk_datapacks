@@ -25,5 +25,5 @@ execute if score #de_el_saved temp matches 0 run return run tellraw @s {"text":"
 scoreboard players set #de_el_count temp 0
 execute store result score #de_el_count temp if entity @e[type=marker,tag=de_el_wall_marker]
 scoreboard players operation @e[type=marker,tag=de_el_vane_marker,limit=1] de_el_walls = #de_el_count temp
-particle minecraft:block_marker{block_state:{Name:"minecraft:stone_bricks"}} ~0.5 ~0.5 ~0.5 0 0 0 0 1 force @s
+particle minecraft:block_marker{block_state:{id:"minecraft:stone_bricks"}} ~0.5 ~0.5 ~0.5 0 0 0 0 1 force @s
 tellraw @s [{"text":"[Electric Bow] Wall block saved at ","color":"green"},{"nbt":"wall_position","storage":"zombies:de_electric_quest"},{"text":". This highlighted block will break. Repeat for each wall block."}]

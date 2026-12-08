@@ -623,3 +623,6 @@ scoreboard players set @a[scores={give_cherry=1..}] give_cherry 0
 execute as @a[scores={give_widows=1..}] at @s run function zbk:map_elements/perks/widows_wine/grant
 scoreboard players enable @a[scores={give_widows=1..}] give_widows
 scoreboard players set @a[scores={give_widows=1..}] give_widows 0
+
+execute as @a[scores={ui_wonder=1..}] at @s run function zbk:build_kit/dialogs/wonder_weapons/open
+execute as @a[scores={ui_wonder=..-1}] run function zbk:build_kit/dialogs/wonder_weapons/close

@@ -1,6 +1,6 @@
 # Der Eisendrache bow quest binding
 
-Shared Map 2 ownership and interactable pickups for electric, fire, wolf and void upgrade quests. A quest has at most one owner and a player has at most one bound quest. Changing ownership never resets quest progress, restores walls, consumes inventory items or grants a weapon. Only the electric quest currently has a playable unlock; the other pickups are operator test fixtures until their quests are implemented.
+Shared Map 2 ownership and interactable pickups for electric, fire, wolf and void upgrade quests. A quest has at most one owner and a player has at most one bound quest. Changing ownership never resets quest progress, restores walls, consumes inventory items or grants a weapon. Electric and [Fire](../fire/clock/README.md) have playable first-arrow unlocks; Wolf and Void remain operator test fixtures.
 
 The binding confirmation chat message is visible only to the binding player when tagged `debug`; pickup visibility, the inventory indicator and the confirmation sound still update for every player.
 
@@ -32,7 +32,7 @@ Successful electric-arrow binding plays `zbk_der_eisendrache:der_eisendrache.que
 | `interactions/` | Validate destination and bind without changing saved progress |
 | `management/` | Manual unbind and temporary arrow test placements |
 
-Persistent pickup markers use `de_bow_pickup` and `data:{quest:1,model:"lightning"}` (or keys 2/3/4 with fire/wolf/void). Feature code owns placement and sets `#<key> de_bow_ready` only after its unlock. The electric placement also retains `de_el_arrow_marker` for its wall-reveal lifecycle. Runtime uses `de_bow_runtime`, a quest-specific `de_bow_<key>_runtime` tag and `de_bow_interaction`; the interaction's `de_bow_kind` score carries its quest key. Runtime is always derived from persistent placements, readiness and owners. Keep one placement per quest, in the overworld.
+Pickup markers use `de_bow_pickup` and `data:{quest:1,model:"lightning"}` (or keys 2/3/4 with fire/wolf/void). Feature code owns placement (persistent for Electric, reconstructed at fixed coordinates for Fire) and sets `#<key> de_bow_ready` only after its unlock. The electric placement also retains `de_el_arrow_marker` for its wall-reveal lifecycle. Runtime uses `de_bow_runtime`, a quest-specific `de_bow_<key>_runtime` tag and `de_bow_interaction`; the interaction's `de_bow_kind` score carries its quest key. Runtime is always derived from persistent placements, readiness and owners. Keep one placement per quest, in the overworld.
 
 The enclosing quest module calls this module's load, reset and tick hooks. Map deselection calls `initialize` to clear reservations and hide runtime. Temporary test-arrow placements and readiness survive reset and rebuild on Map 2; remove them explicitly when done. Electric availability resets through the [weather vane](../electric/weather_vane/README.md). This module adds no Mystery Box or wall-buy entries.
 
@@ -41,12 +41,11 @@ The enclosing quest module calls this module's load, reset and tick hooks. Map d
 After reloading, unlock the electric arrow through the vane. Stand at a different spot for each temporary test pickup:
 
 ```mcfunction
-function zbk_der_eisendrache:quest/bows/binding/management/place_test_arrow {quest:2}
 function zbk_der_eisendrache:quest/bows/binding/management/place_test_arrow {quest:3}
 function zbk_der_eisendrache:quest/bows/binding/management/place_test_arrow {quest:4}
 ```
 
-These place fire, wolf and void arrows. They are Map 2 operator fixtures, do not implement or complete the corresponding Easter eggs, and refuse to replace an existing or occupied fixture. Right-click electric, then fire: electric must return, fire must disappear, and the electric wall must remain broken. A second player can bind the released electric quest. Switching back resumes its existing stage. Trying an occupied arrow must leave both current reservations unchanged.
+These place Wolf and Void arrows. Fire uses its fixed wall unlock and has no test-arrow placement. They are Map 2 operator fixtures, do not implement or complete the corresponding Easter eggs, and refuse to replace an existing or occupied fixture. Right-click electric, then the unlocked Fire arrow: electric must return, Fire must disappear, and the electric wall must remain broken. A second player can bind the released electric quest. Switching back resumes its existing stage. Trying an occupied arrow must leave both current reservations unchanged.
 
 Compare an owner to a player's stable ID:
 
@@ -67,7 +66,7 @@ Load all temporary arrow locations, then remove their markers, runtime and reser
 function zbk_der_eisendrache:quest/bows/binding/management/remove_test_arrows
 ```
 
-This leaves the real electric pickup and its progress intact. Validate single ownership, same-tick contention, exact clicker selection, switching in both directions, downed/out-of-range rejection, display reconstruction, Map 2 guards and feature progress preservation in an isolated vanilla server. In-game visuals and client right-click targeting still need a player test.
+This leaves real electric and Fire pickups and their progress intact. Validate single ownership, same-tick contention, exact clicker selection, switching in both directions, downed/out-of-range rejection, display reconstruction, Map 2 guards and feature progress preservation in an isolated vanilla server. In-game visuals and client right-click targeting still need a player test.
 
 ## Presentation reconciliation
 

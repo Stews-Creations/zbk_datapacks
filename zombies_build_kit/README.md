@@ -1,6 +1,6 @@
 # Zombies Build Kit datapack
 
-The shared ZBK gameplay and map-building base pack for Minecraft Java 26.2. Its models, sounds, and interface use the matching ZBK resource pack; placed systems use structure templates bundled in this datapack. No separate world structure installation is required.
+The shared ZBK gameplay and map-building base pack for Minecraft Java 26.3. Its models, sounds, and interface use the matching ZBK resource pack; placed systems use structure templates bundled in this datapack. No separate world structure installation is required.
 
 ## What it adds
 

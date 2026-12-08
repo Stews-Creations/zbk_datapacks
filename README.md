@@ -1,6 +1,6 @@
 # ZBK Datapacks
 
-The `zombies_build_kit` datapack supplies shared Zombies Build Kit gameplay and map-building tools for Minecraft Java 26.2.
+The `zombies_build_kit` datapack supplies shared Zombies Build Kit gameplay and map-building tools for Minecraft Java 26.3.
 
 The base pack bundles shared structure templates in `zombies_build_kit/data/zbk/structure/`, grouped by category and using IDs such as `zbk:barriers/barrier`. Pack-a-Punch templates live in the `pack_a_punch/` category. No separate structures download or world-folder installation is required.
 
@@ -18,7 +18,7 @@ Do not advance world manifests or root workspace pins for routine development co
 
 ## Packs
 
-All packs target Minecraft Java 26.2. Pack versions are not stored in the repository; packaging stamps them from the release tag (see [Releases](#releases)).
+All four packs target Minecraft Java 26.3 (datapack format 121.0). Source packs display `0.0.0-dev`; packaging stamps the selected release version from the tag (see [Releases](#releases)).
 
 | Pack | Purpose |
 | --- | --- |
@@ -33,7 +33,7 @@ Install the base pack with at most one map provider. The template is itself a pr
 
 The base pack owns match progression, shared weapons, players, purchases, and reusable placed systems. Map datapacks subscribe to vanilla function tags and call the owning core functions directly in the `zbk:` namespace. The base pack contains no map-name dispatch. Use the lifecycle entry points below for state transitions, and preserve each operation's executor, position, arguments, and scratch-state requirements. Internal steps are not interchangeable with complete operations. The [map template](zbk_template/README.md) provides executable examples.
 
-The datapack release version is `1.0.0`; its add-on compatibility revision is `30000`. Minecraft Java 26.2 uses datapack format 107.1. Release versions, add-on compatibility revisions, and Minecraft pack formats are different values. Update the base pack and its add-ons together; function paths and caller requirements must match the tested core revision.
+Source datapacks display version `0.0.0-dev`; their add-on compatibility revision is `30000`. Minecraft Java 26.3 uses datapack format 121.0. Release versions, add-on compatibility revisions, and Minecraft pack formats are different values. Update the base pack and its add-ons together; function paths and caller requirements must match the tested core revision.
 
 ### Install and register
 
@@ -164,11 +164,11 @@ Consecutive add-on-only slots have one hook. For example, `extension/player/inve
 
 Validate the base pack alone and with each map provider separately. Package each datapack independently with `pack.mcmeta` at the ZIP root. See [Runtime and development](#runtime-and-development) for static and runtime checks.
 
-Use a disposable Minecraft 26.2 server to test registration, nested requests, denial, deferred start/resume/cancellation, completed-round snapshots, and lifecycle reentrancy. Test each map separately and with conflicting providers. Client presentation, sounds, multiplayer, and VR require client tests in addition to command validation.
+Use a disposable Minecraft 26.3 server to test registration, nested requests, denial, deferred start/resume/cancellation, completed-round snapshots, and lifecycle reentrancy. Test each map separately and with conflicting providers. Client presentation, sounds, multiplayer, and VR require client tests in addition to command validation.
 
 #### Panzer integration check
 
-In a disposable Minecraft 26.2 server, check that absent markers disable the schedule, round 12 starts a spawn, round 13 does not, round 18 repeats it, and reset removes runtime enemies and models while keeping placement markers. Package the base pack first.
+In a disposable Minecraft 26.3 server, check that absent markers disable the schedule, round 12 starts a spawn, round 13 does not, round 18 repeats it, and reset removes runtime enemies and models while keeping placement markers. Package the base pack first.
 
 ## Install
 
@@ -194,7 +194,7 @@ Download the base pack and template ZIPs from the [releases page](https://github
 
 The installed datapack folder is `zombies_build_kit`; base pack gameplay functions and dialogs use the `zbk:` namespace. See the [pack overview](zombies_build_kit/README.md) for shared systems and [function architecture](zombies_build_kit/data/zbk/function/README.md) for entry points and module ownership.
 
-Before publishing, parse functions with Mecha against Minecraft 26.2, parse JSON, check function and dialog references, and run `git diff --check`. Test the base pack alone and each map separately. Macro-generated paths and gameplay require isolated Minecraft 26.2 tests. Verify a fresh world, placement, start/reset/reload, combat, purchases, and multiplayer before publishing a playable map.
+Before publishing, parse functions with Mecha and validate loading on Minecraft 26.3, parse JSON, check function and dialog references, and run `git diff --check`. Test the base pack alone and each map separately. Macro-generated paths and gameplay require isolated Minecraft 26.3 tests. Verify a fresh world, placement, start/reset/reload, combat, purchases, and multiplayer before publishing a playable map.
 
 ## Releases
 
@@ -203,7 +203,7 @@ Before publishing, parse functions with Mecha against Minecraft 26.2, parse JSON
 | [Build datapacks](.github/workflows/build-datapacks.yml) | On every push, or manually | Packages and inspects `zombies_build_kit` and `zbk_template`, then uploads each ZIP as a workflow artifact. These are development builds. |
 | [Release datapacks](.github/workflows/release-datapacks.yml) | Manually from `main` | Publishes a GitHub release with `zombies_build_kit-<tag>.zip` and `zbk_template-<tag>.zip`. |
 
-To publish a release, merge to `main`, then run **Release datapacks** with a `vMAJOR.MINOR.PATCH` tag such as `v1.0.1`. Each tracked `pack.mcmeta` carries the `${version}` placeholder; the packaging script replaces it with the tag's version and writes a matching `VERSION` file into each ZIP, so no version is edited in the repository. Builds without a tag are versioned `0.0.0-dev`. Running the workflow with an existing tag rebuilds that revision.
+To publish a release, merge to `main`, then run **Release datapacks** with a `vMAJOR.MINOR.PATCH` tag such as `v1.0.1`. Each tracked `pack.mcmeta` carries `0.0.0-dev` for use directly from source; the packaging script replaces it with the tag's version and writes a matching `VERSION` file into each ZIP, so no version is edited in the repository. Builds without a tag are versioned `0.0.0-dev`. Running the workflow with an existing tag rebuilds that revision.
 
 Each ZIP has `pack.mcmeta` at its root and installs by copying it into a world's `datapacks/` folder. It contains the pack metadata, the functions, JSON, and structure templates under `data/`, and the `LICENSES/` folder. Documentation and development files are left out.
 
@@ -216,3 +216,7 @@ allowed under the [media permission](LICENSES/MEDIA_PERMISSION.md). Selling cove
 content or maps containing it, or charging for server access, is not covered
 by that permission. See [licensing and attribution](LICENSES/LICENSE.md) for the code
 and asset licenses, their scope, and redistribution requirements.
+
+### Wonder weapon dialog extensions
+
+`#zbk:event/build_kit/wonder_weapons_open` runs as the player opening Player Tools > Weapons > Wonder Weapons, with the usual builder event context. The base has prepared the dialog in `zbk:build_kit` storage at `wonder_dialog`. Active providers may insert their action objects into `wonder_dialog.actions` while preserving Ray Gun and Back. The base displays and then clears this temporary data. Providers own their triggers and must recheck activation when a choice is executed. Base-only installations keep the ordinary Ray Gun page.

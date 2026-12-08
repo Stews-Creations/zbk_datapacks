@@ -21,6 +21,7 @@ execute if entity @e[tag=build_manager_target,tag=barrier_w3] run function zbk:m
 execute if entity @e[tag=build_manager_target,tag=mystery_box_location] run function zbk:map_elements/mystery_box/build_kit/dispatch
 execute if entity @e[tag=build_manager_target,tag=perk_machine] run function zbk:map_elements/perks/build_kit/machines/dispatch
 execute if entity @e[tag=build_manager_target,tag=wunderfizz] run function zbk:map_elements/perks/wunderfizz/build_kit/dispatch
+execute if entity @e[tag=build_manager_target,tag=power_marker,tag=!power_runtime_marker,tag=!power_build_marker] run return run function zbk:map_elements/power/build_kit/dispatch_bound
 execute if entity @e[tag=build_manager_target,tag=power_build_marker] run function zbk:map_elements/power/build_kit/dispatch
 execute if entity @e[tag=build_manager_target,tag=fire_floor_marker] run function zbk:map_elements/fire_floor/build_kit/dispatch
 execute if entity @e[tag=build_manager_target,tag=worldspawn] run function zbk:game/lobby/build_kit/dispatch

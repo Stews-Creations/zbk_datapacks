@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "minecraft:entities/zombified_piglin"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "minecraft:inverted",
+            "term": {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "nbt": "{Tags:[\"de_fs_kill_reported\"]}"
+              }
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "modifier": [
+            {
+              "tag": "{de_fire_soul:1b}",
+              "type": "minecraft:set_custom_data"
+            },
+            {
+              "source": "attacking_player",
+              "ops": [
+                {
+                  "source": "UUID",
+                  "target": "fire_soul_killer",
+                  "op": "replace"
+                }
+              ],
+              "type": "minecraft:copy_custom_data"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

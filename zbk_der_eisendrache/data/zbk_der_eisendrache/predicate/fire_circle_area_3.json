@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:any_of",
+  "terms": [
+    {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "dimension": "minecraft:overworld",
+        "position": {
+          "x": {
+            "min": 124,
+            "max": 128.9999
+          },
+          "y": {
+            "min": 134.9,
+            "max": 136.2
+          },
+          "z": {
+            "min": -25,
+            "max": -18.0001
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "dimension": "minecraft:overworld",
+        "position": {
+          "x": {
+            "min": 123,
+            "max": 123.9999
+          },
+          "y": {
+            "min": 134.9,
+            "max": 136.2
+          },
+          "z": {
+            "min": -24,
+            "max": -19.0001
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:location_check",
+      "predicate": {
+        "dimension": "minecraft:overworld",
+        "position": {
+          "x": {
+            "min": 129,
+            "max": 129.9999
+          },
+          "y": {
+            "min": 134.9,
+            "max": 136.2
+          },
+          "z": {
+            "min": -24,
+            "max": -19.0001
+          }
+        }
+      }
+    }
+  ]
+}

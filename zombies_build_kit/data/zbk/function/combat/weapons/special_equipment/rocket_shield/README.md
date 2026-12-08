@@ -66,7 +66,7 @@ Vanilla damage callbacks cannot cancel a lethal hit. The existing Behavior enemy
 
 `protection/try_block` is the pre-damage entry point: run as the victim with exactly one attacker tagged `rs_attack_source` in the same dimension; return 1 means the hit was consumed. Callers own adding/removing that transient tag. This function also handles breakage. All behavior is map-independent. Existing shields should be replaced or operator-refilled after installing the component change.
 
-Run the static checks in the repository guide, then exercise protection, durability, movement, and crafting in an isolated Minecraft 26.2 world.
+Run the static checks in the repository guide, then exercise protection, durability, movement, and crafting in an isolated Minecraft 26.3 world.
 
 ## Ownership
 

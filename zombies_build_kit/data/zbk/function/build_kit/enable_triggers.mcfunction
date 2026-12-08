@@ -12,3 +12,4 @@ scoreboard players enable @s set_debug_level
 scoreboard players enable @s toggle_gun
 
 scoreboard players enable @s buildables_action
+scoreboard players enable @s ui_wonder

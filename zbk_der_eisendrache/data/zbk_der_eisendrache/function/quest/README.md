@@ -12,6 +12,7 @@ Owns the Easter-egg and quest systems exclusive to Der Eisendrache (Der Eisendra
 | [`bows/electric/soul_pots/`](bows/electric/soul_pots/) | Three soul pots, saved charge, electric base-bow shots and three electric tornadoes completing the third HUD segment |
 | [`bows/electric/reforging/`](bows/electric/reforging/) | Placed bottom-arrow interaction, ascent and accelerated vane effects, full-arrow pickup and final HUD segment |
 | [`bows/electric/ritual_box/`](bows/electric/ritual_box/) | Final 15-soul ritual and safe original-to-electric bow exchange |
+| [`bows/fire/clock/`](bows/fire/clock/README.md) | Fixed wall at 158 168 -111, west-facing clock and broken Fire-arrow pickup |
 | `souls/` | Shared custom-kill deduplication and native killer UUID routing to the active electric quest collector |
 | `disco/` | Persistent disco placement marker, reconstructed model and interaction, detection, effects, and trigger state |
 | [`dragon_heads/`](dragon_heads/README.md) | Dragon-head modes, soul collection, animation, and completion; completion tellraws target only players tagged `debug` |

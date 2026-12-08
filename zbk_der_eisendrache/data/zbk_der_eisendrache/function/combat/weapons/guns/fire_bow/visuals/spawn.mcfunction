@@ -1,0 +1,16 @@
+scoreboard players set #fire_piece stats 0
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 1
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 2
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 3
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 4
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 5
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 6
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure
+scoreboard players set #fire_piece stats 7
+execute summon item_display run function zbk_der_eisendrache:combat/weapons/guns/fire_bow/visuals/configure

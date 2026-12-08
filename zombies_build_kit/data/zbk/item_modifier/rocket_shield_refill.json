@@ -1,5 +1,4 @@
 {
-  "function": "minecraft:set_components",
   "components": {
     "minecraft:damage": 0,
     "minecraft:custom_name": {
@@ -17,5 +16,6 @@
         "factor": 0
       }
     }
-  }
+  },
+  "type": "minecraft:set_components"
 }

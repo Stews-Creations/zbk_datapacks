@@ -17,7 +17,7 @@ scoreboard players remove #health stats 200
 execute store result entity @s Health float 1 run scoreboard players get #health stats
 
 # Blood particles
-particle minecraft:block{block_state:{Name:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30
+particle minecraft:block{block_state:{id:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30
 
 # Clean up crawler display if it died
 execute store result score #health stats run data get entity @s Health

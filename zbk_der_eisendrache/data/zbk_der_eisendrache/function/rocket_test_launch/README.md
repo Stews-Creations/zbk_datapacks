@@ -102,3 +102,7 @@ The command launches whenever Der Eisendrache is selected, including from the lo
 ## Delayed audio ownership
 
 The delayed door-audio callback checks Der Eisendrache as well as its live audio-active marker before playback. Existing stop/reset paths clear the schedule and marker; the callback guard also prevents stale delayed work after deselection.
+
+## Fire bow opportunity
+
+After the doors fully reopen, sequence completion opens the [Fire quest rock](../quest/bows/fire/rocket_rock/README.md) for 200 ticks when the Fire arrow has been claimed and the rock step is incomplete. This does not alter the next rocket interval.

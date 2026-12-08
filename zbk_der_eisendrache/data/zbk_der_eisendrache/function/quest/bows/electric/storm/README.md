@@ -11,3 +11,7 @@ Map 2 owns charged electric-bow storm centers, paired breeze visuals, enemy susp
 Direct calls to `animations/breeze_tick` or `effects/hold` outside a batch retain fresh entity lookup. Missing links cannot reuse the previous query's storage value. The maps dispatcher invokes held-enemy recovery even outside Map 2; wrong-map guards release captured enemies or remove orphan breezes without relying on a snapshot.
 
 `on_load` clears leftover lookup state. Clearing the small index does not scan scoreboard holders. The parent quest module owns lifecycle dispatch. Existing capture eligibility, per-tick lift steps, damage radius/cadence, owner attribution, saved AI/gravity restoration and cleanup behavior are unchanged.
+
+## Shared stun ownership
+
+Electric held-enemy processing and cleanup select only stunned enemies with a positive `de_storm_link`. The shared `zbk.enemy_stunned` tag also gates Fire bow prisons, so the tag alone does not identify an Electric capture. Each owner restores only its own captured flags and link state.

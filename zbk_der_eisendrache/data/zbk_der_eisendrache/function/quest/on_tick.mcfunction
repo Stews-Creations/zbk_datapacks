@@ -44,3 +44,10 @@ function zbk_der_eisendrache:quest/bows/electric/ritual_box/on_tick
 function zbk_der_eisendrache:quest/bows/electric/orb/on_tick
 execute as @a at @s run function zbk_der_eisendrache:quest/bows/electric/storm/effects/ambient_sound
 execute as @a at @s run function zbk_der_eisendrache:quest/bows/electric/reforging/effects/ambient_sound
+
+function zbk_der_eisendrache:quest/bows/fire/clock/on_tick
+function zbk_der_eisendrache:quest/bows/fire/rocket_rock/on_tick
+function zbk_der_eisendrache:quest/bows/fire/symbols/on_tick
+function zbk_der_eisendrache:quest/bows/fire/trail/on_tick
+
+function zbk_der_eisendrache:quest/bows/fire/ritual_box/on_tick

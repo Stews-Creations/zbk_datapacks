@@ -2,6 +2,8 @@
 
 This map add-on depends on ZBK base pack compatibility revision 30000 and the matching Nacht der Untoten resource pack. It uses the base pack's rounds, explosive barrels, Build Kit, and shared audio systems.
 
+Targets Minecraft Java 26.3, datapack format 121.0. Source metadata displays `0.0.0-dev`.
+
 ## What it adds
 
 - A placeable Dr. Monty radio with shooting, melee, and interaction controls. Its marker preserves placement across load and reset.

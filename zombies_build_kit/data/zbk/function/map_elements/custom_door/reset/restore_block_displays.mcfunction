@@ -16,6 +16,9 @@ data modify storage zbk:temp bd_summon.z set from storage zbk:temp restore_bds[0
 # Summon at saved position
 function zbk:map_elements/custom_door/reset/restore_bd_summon with storage zbk:temp bd_summon
 
+# Normalize only the working copy; persistent saved geometry remains untouched.
+execute if data storage zbk:temp restore_bds[0].block_state.Name run function zbk:map_elements/custom_door/reset/normalize_block_state
+
 # Merge block_state and transformation
 data modify entity @e[type=block_display,tag=cd_restore_temp,limit=1] block_state set from storage zbk:temp restore_bds[0].block_state
 data modify entity @e[type=block_display,tag=cd_restore_temp,limit=1] transformation set from storage zbk:temp restore_bds[0].transformation

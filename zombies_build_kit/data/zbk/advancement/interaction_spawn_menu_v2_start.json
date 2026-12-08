@@ -4,8 +4,12 @@
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
         "entity": {
-          "minecraft:entity_type": "minecraft:interaction",
-          "nbt": "{Tags:[\"spawn_menu_v2_interaction_start\"]}"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:interaction",
+            "nbt": "{Tags:[\"spawn_menu_v2_interaction_start\"]}"
+          }
         }
       }
     }

@@ -1,0 +1,2 @@
+execute if entity @e[type=item_display,tag=de_fq_wheel] run return 0
+summon item_display 158.98 168.5 -110.5 {Tags:["de_fq_runtime","de_fq_wheel"],Rotation:[90f,0f],item_display:"fixed",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"zbk_der_eisendrache:quest/bows/fire/clock_wheel"}},brightness:{block:12,sky:12},interpolation_duration:1,transformation:{scale:[2.5f,2.5f,2.5f],translation:[0.0703125f,-0.3203125f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,1f,0f,0f]}}

@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "zbk_der_eisendrache:integration/core_extensions/combat/weapons/mechanics/raycast/block_impact/1/listen"
+    "zbk_der_eisendrache:events/fire_bow_clock_shot",
+    "zbk_der_eisendrache:events/fire_bow_rock_shot",
+    "zbk_der_eisendrache:events/fire_bow_circle_shot",
+    "zbk_der_eisendrache:events/fire_bow_trail_shot",
+    "zbk_der_eisendrache:integration/core_extensions/combat/weapons/mechanics/raycast/block_impact/1/listen",
+    "zbk_der_eisendrache:combat/weapons/guns/fire_bow/impact/block",
+    "zbk_der_eisendrache:combat/weapons/guns/wolf_bow/impact/block",
+    "zbk_der_eisendrache:combat/weapons/guns/void_bow/impact/block"
   ]
 }

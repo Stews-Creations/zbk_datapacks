@@ -1,0 +1,2 @@
+function zbk_der_eisendrache:map_mask/hide
+function zbk_der_eisendrache:debug_bows

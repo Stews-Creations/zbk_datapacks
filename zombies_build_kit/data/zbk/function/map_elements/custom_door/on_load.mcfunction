@@ -1,3 +1,4 @@
+scoreboard objectives add cd_repair_pass dummy
 # ===================================
 # CUSTOM DOORS SUBMODULE - LOAD
 # ===================================

@@ -15,4 +15,4 @@ execute if score global insta_kill matches 1 run return 0
 damage @s 200 minecraft:generic
 
 # Blood particles
-particle minecraft:block{block_state:{Name:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30
+particle minecraft:block{block_state:{id:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30

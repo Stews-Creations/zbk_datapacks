@@ -13,8 +13,8 @@ scoreboard players set #all_dragons_complete dragon_heads_complete 0
 
 # ===== RESET ALL EXISTING HEADS =====
 # Minecraft 26.2 block displays respect skull rotation, so preserve the authored forward direction explicitly.
-execute as @e[type=block_display,tag=quest_dragon_head] run data merge entity @s {block_state:{Name:"minecraft:dragon_head",Properties:{rotation:"8"}}}
-execute as @e[type=block_display,tag=quest_mini_dragon_head] run data merge entity @s {block_state:{Name:"minecraft:dragon_head",Properties:{rotation:"8"}}}
+execute as @e[type=block_display,tag=quest_dragon_head] run data merge entity @s {block_state:{id:"minecraft:dragon_head",properties:{rotation:"8"}}}
+execute as @e[type=block_display,tag=quest_mini_dragon_head] run data merge entity @s {block_state:{id:"minecraft:dragon_head",properties:{rotation:"8"}}}
 
 # Large heads - reset to stone mode
 execute as @e[type=block_display,tag=quest_dragon_head] run function zbk_der_eisendrache:quest/dragon_heads/core/reset_head

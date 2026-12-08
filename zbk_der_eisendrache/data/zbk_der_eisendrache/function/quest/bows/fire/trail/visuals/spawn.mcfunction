@@ -1,0 +1,16 @@
+scoreboard players set #de_ft_piece temp 0
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 1
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 2
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 3
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 4
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 5
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 6
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure
+scoreboard players set #de_ft_piece temp 7
+execute summon item_display run function zbk_der_eisendrache:quest/bows/fire/trail/visuals/configure

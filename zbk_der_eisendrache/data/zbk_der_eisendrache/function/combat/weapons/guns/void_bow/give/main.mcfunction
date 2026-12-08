@@ -1,2 +1,2 @@
-# Give Void Bow (ID 19) using the original bow slot and firing behavior.
+execute unless score #active zbk.de matches 1 run return 0
 function zbk_der_eisendrache:combat/weapons/guns/bow/give/assign with storage zbk:weapons guns.void_bow

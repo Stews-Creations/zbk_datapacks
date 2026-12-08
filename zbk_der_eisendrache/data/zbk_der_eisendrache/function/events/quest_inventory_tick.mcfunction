@@ -1,3 +1,4 @@
+execute if score @s de_fb_slot matches 1..3 run function zbk_der_eisendrache:quest/bows/fire/ritual_box/reward/recover
 # Recover a cancelled bow exchange after a map change or reconnect.
 execute if score @s de_eb_slot matches 1..3 run function zbk_der_eisendrache:quest/bows/electric/ritual_box/reward/recover
 # The player inventory manager delegates map-owned status items here.

@@ -38,3 +38,11 @@ function zbk_der_eisendrache:quest/bows/electric/reforging/management/clear_runt
 function zbk_der_eisendrache:quest/bows/electric/ritual_box/management/clear_runtime
 
 function zbk_der_eisendrache:quest/bows/electric/orb/initialize
+
+function zbk_der_eisendrache:combat/weapons/guns/fire_bow/initialize
+function zbk_der_eisendrache:combat/weapons/guns/wolf_bow/initialize
+function zbk_der_eisendrache:combat/weapons/guns/void_bow/initialize
+
+function zbk_der_eisendrache:quest/bows/fire/clock/management/cleanup
+
+function zbk_der_eisendrache:quest/bows/fire/ritual_box/management/clear_runtime

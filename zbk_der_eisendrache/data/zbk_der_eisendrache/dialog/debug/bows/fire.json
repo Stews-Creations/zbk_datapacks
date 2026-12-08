@@ -1,0 +1,137 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Fire Bow Tests",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "Skip to a step or test a feature."
+    }
+  ],
+  "actions": [
+    {
+      "label": "Give Base Bow",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:11}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Restart clock wall",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:12}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Rocket rock (10s)",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:13}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Jump-pad hits",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:14}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Ring souls",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:15}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Clock symbol",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:16}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Fireplace trail",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:17}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Fireplace interaction",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:18}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Fireball",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:19}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Empty soul box",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:20}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Filled soul box",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:21}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Show rings",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:22}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Hide rings",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:23}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Give Fire Bow",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:quest/bows/debug/run {id:24}"
+      },
+      "width": 150
+    },
+    {
+      "label": "Back",
+      "action": {
+        "type": "run_command",
+        "command": "function zbk_der_eisendrache:debug_bows"
+      },
+      "width": 150
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  },
+  "columns": 2,
+  "pause": false
+}

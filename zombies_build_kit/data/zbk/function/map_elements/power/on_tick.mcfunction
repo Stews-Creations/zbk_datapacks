@@ -16,3 +16,6 @@ execute if score #power power matches 1 run function zbk:map_elements/power/effe
 
 # Keep lever in correct state
 function zbk:map_elements/power/management/place_lever
+
+execute if score #power power matches 1 as @e[type=marker,tag=door_powered,tag=!purchased] at @s run function zbk:map_elements/door/powered/management/open
+execute if score #power power matches 1 as @e[type=marker,tag=custom_door_sign,tag=!purchased] at @s run function zbk:map_elements/power/management/check_custom_door

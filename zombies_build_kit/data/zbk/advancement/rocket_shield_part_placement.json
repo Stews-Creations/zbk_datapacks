@@ -3,46 +3,55 @@
     "plate": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "predicates": {
-                "minecraft:custom_data": "{zbk_buildable_egg:\"plate\"}"
-              }
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "predicates": {
+                  "minecraft:custom_data": "{zbk_buildable_egg:\"plate\"}"
+                }
+              },
+              "type": "minecraft:match_tool"
             }
-          }
-        ]
+          ]
+        }
       }
     },
     "mechanism": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "predicates": {
-                "minecraft:custom_data": "{zbk_buildable_egg:\"mechanism\"}"
-              }
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "predicates": {
+                  "minecraft:custom_data": "{zbk_buildable_egg:\"mechanism\"}"
+                }
+              },
+              "type": "minecraft:match_tool"
             }
-          }
-        ]
+          ]
+        }
       }
     },
     "rocket": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "predicates": {
-                "minecraft:custom_data": "{zbk_buildable_egg:\"rocket\"}"
-              }
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "predicates": {
+                  "minecraft:custom_data": "{zbk_buildable_egg:\"rocket\"}"
+                }
+              },
+              "type": "minecraft:match_tool"
             }
-          }
-        ]
+          ]
+        }
       }
     }
   },

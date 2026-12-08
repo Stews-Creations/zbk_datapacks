@@ -74,3 +74,9 @@ The Map Tools entry dispatches `map_tools_open` as the selecting player. The act
 | `markers/`, `zones/` | Marker legends and zone highlights |
 | `help/` | Help book delivery |
 | `events/` | Shared builder notifications |
+
+## Wonder weapon choices
+
+Player Tools > Weapons > Wonder Weapons opens through the `ui_wonder` trigger. The base page supplies Ray Gun and Back. The `build_kit/wonder_weapons_open` event lets the active add-on insert choices into `zbk:build_kit` storage at `wonder_dialog.actions` before display. The temporary dialog data is cleared after opening; add-ons own their choice triggers and must check map activation again when equipping a weapon.
+
+The Weapons category menu stays visible during the server handoff to Wonder Weapons, avoiding a brief return to gameplay. Other categories and Back still open directly. Its Close button sends `ui_wonder = -1`; the handler clears the dialog, resets the trigger and enables it again. Escape continues to dismiss the menu.

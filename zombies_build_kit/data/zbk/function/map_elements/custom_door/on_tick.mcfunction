@@ -20,3 +20,5 @@ execute unless entity @e[type=block_display,tag=cd_float_bd,limit=1] if entity @
 # ===== AUTO ZONE HIGHLIGHT =====
 # Tag only the closest custom_door marker per player holding build stick
 function zbk:map_elements/custom_door/management/tick_highlights
+
+function zbk:map_elements/custom_door/reset/recovery/all_tick

@@ -51,7 +51,7 @@ execute at @e[type=zombified_piglin,tag=new_crawler,limit=1,sort=nearest] as @e[
 tag @e[type=zombified_piglin,tag=new_crawler] remove new_crawler
 
 # Blood effect
-particle minecraft:block{block_state:{Name:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30
+particle minecraft:block{block_state:{id:"minecraft:redstone_block"}} ~ ~ ~ 0.5 0.5 0.5 2 30
 
 # Conversion is not a kill for map soul quests; suppress native death fallback.
 tag @s add map_kill_reported
