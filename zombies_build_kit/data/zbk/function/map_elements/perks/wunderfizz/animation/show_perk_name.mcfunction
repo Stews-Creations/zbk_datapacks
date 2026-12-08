@@ -28,7 +28,7 @@ execute if score @s wunderfizz_perk matches 7 run summon text_display ~ ~ ~ {Tag
 execute if score @s wunderfizz_perk matches 8 run summon text_display ~ ~ ~ {Tags:["wunderfizz_perk_name","pm_v2_preview"],text:[{"text":"Widow's Wine","color":"dark_red","bold":true}],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,-0.5f,0f],scale:[0.5f,0.5f,0.5f]},billboard:"center",background:0}
 
 # Match the centered price label when the bottle is ready to claim.
-execute if entity @s[tag=pm_v2] rotated as @s run tp @e[type=text_display,tag=pm_v2_preview] ^ ^-0.75 ^0.0875
+execute if entity @s[tag=pm_v2] rotated as @s run tp @e[type=text_display,tag=pm_v2_preview] ^ ^-0.75 ^-0.1
 execute if entity @s[tag=pm_v2] run data merge entity @e[type=text_display,tag=pm_v2_preview,limit=1] {billboard:"fixed",view_range:0.0390625f,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.5f,0.5f,0.5f]}}
 execute if entity @s[tag=pm_v2] run data modify entity @e[type=text_display,tag=pm_v2_preview,limit=1] Rotation set from entity @s Rotation
 execute if entity @s[tag=pm_v2] as @e[type=text_display,tag=pm_v2_preview] at @s run rotate @s ~180 ~
